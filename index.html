@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ReNewMe Swiss Innovation Summit 2025</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+      // Tailwind theme aligned to monochrome (black/white) tokens
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#111111", // primary = black (ink)
+              secondary: "#9CA3AF", // secondary = neutral gray
+              background: "#FFFFFF",
+              surface: "#FFFFFF",
+              ink: "#1E1E22",
+              border: "#E5E7EB",
+            },
+            fontFamily: {
+              heading: [
+                "Sora",
+                "Space Grotesk",
+                "Inter",
+                "system-ui",
+                "-apple-system",
+                "Segoe UI",
+                "Roboto",
+                "Helvetica Neue",
+                "Arial",
+                "Noto Sans",
+                "sans-serif",
+              ],
+              body: [
+                "Inter",
+                "DM Sans",
+                "system-ui",
+                "-apple-system",
+                "Segoe UI",
+                "Roboto",
+                "Helvetica Neue",
+                "Arial",
+                "Noto Sans",
+                "sans-serif",
+              ],
+            },
+            borderRadius: {
+              none: "0px",
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "12px",
+              lg: "16px",
+              xl: "20px",
+              "2xl": "24px",
+              "3xl": "32px",
+              full: "9999px",
+              button: "8px",
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Space+Grotesk:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --color-background: #FFFFFF; /* light sections */
+        --color-surface: #FFFFFF;
+        --color-ink: #1E1E22;       /* body text */
+        --color-border: #E5E7EB;
+        --color-primary: #111111;   /* primary = black */
+        --color-primary-900: #000000;
+        --color-secondary: #9CA3AF; /* neutral gray */
+        --color-inverse: #FFFFFF;   /* on dark */
+        --radius-button: 8px;
+      }
+      :where([class^="ri-"])::before { content: "\f3c2"; }
+      body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif; }
+      h1, h2, h3, h4, h5, h6 { font-family: 'Sora', 'Space Grotesk', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif; }
+      .video-overlay { background: linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.7)); }
+      .glass-effect { backdrop-filter: blur(10px); background: rgba(255, 255, 255, 0.1); }
+      .scroll-indicator { animation: bounce 2s infinite; }
+      @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px); } 60% { transform: translateY(-5px); } }
+      .timeline-line { position: relative; }
+      .timeline-line::before { content: ''; position: absolute; left: 1.5rem; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, #2F2F2F, #9CA3AF); }
+      .agenda-item { opacity: 0; transform: translateY(20px); transition: all 0.6s ease; }
+      .agenda-item.visible { opacity: 1; transform: translateY(0); }
+      .speaker-card { transition: all 0.3s ease; }
+      .speaker-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(17, 17, 17, 0.15); }
+      .form-input { transition: all 0.3s ease; }
+      .form-input:focus { box-shadow: 0 0 0 3px rgba(17,17,17,0.1); }
+      .parallax-bg { background-attachment: fixed; background-position: center; background-repeat: no-repeat; background-size: cover; }
+      .focus-ring:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; border-radius: 4px; }
+      .focus-ring-inverse:focus-visible { outline: 2px solid var(--color-inverse); outline-offset: 2px; border-radius: 4px; }
+    </style>
+  </head>
+  <body class="bg-background text-ink font-body">
+    <!-- Hero Section -->
+    <section
+      class="relative h-screen flex items-center justify-center overflow-hidden"
+    >
+      <div class="absolute inset-0 z-0">
+        <video
+          class="w-full h-full object-cover"
+          src="assests/hero.mp4"
+          poster="assests/DSC08505.JPG"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          aria-hidden="true"
+          tabindex="-1"
+        ></video>
+        <div class="video-overlay absolute inset-0"></div>
+      </div>
+
+      <div class="relative z-10 text-center text-white max-w-4xl mx-auto px-6">
+        <div class="mb-8">
+          <img src="assests/renewme%20logo%20white.svg" alt="ReNewMe" class="h-10 mx-auto" />
+        </div>
+        <h2 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+          Swiss Innovation Summit 2025
+        </h2>
+        <p class="text-xl md:text-2xl mb-4 font-light">
+          Transforming Beauty Through Swiss Excellence
+        </p>
+        <div
+          class="flex flex-col md:flex-row items-center justify-center gap-4 mb-12 text-lg"
+        >
+          <div class="flex items-center gap-2">
+            <div class="w-6 h-6 flex items-center justify-center">
+              <i class="ri-calendar-line text-xl"></i>
+            </div>
+            <span>March 15, 2025</span>
+          </div>
+          <div class="hidden md:block w-1 h-1 bg-white rounded-full"></div>
+          <div class="flex items-center gap-2">
+            <div class="w-6 h-6 flex items-center justify-center">
+              <i class="ri-map-pin-line text-xl"></i>
+            </div>
+            <span>Zurich Convention Center</span>
+          </div>
+        </div>
+        <button
+          class="border-2 border-white text-white bg-transparent px-12 py-4 !rounded-full text-lg font-semibold transition-all duration-300 hover:bg-white hover:text-black whitespace-nowrap focus-ring-inverse"
+        >
+          JOIN EXCLUSIVE DISTRIBUTORS CIRCLE
+        </button>
+      </div>
+
+      <div
+        class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white scroll-indicator"
+      >
+        <div class="w-6 h-6 flex items-center justify-center">
+          <i class="ri-arrow-down-line text-2xl"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- Movement Section -->
+    <section class="relative py-32 text-white parallax-bg" style="background-image: url('assests/ReNewMe_023.jpg');">
+      <div class="absolute inset-0 bg-black/50"></div>
+      <div class="relative max-w-4xl mx-auto px-6 text-center">
+        <h3 class="text-3xl md:text-4xl font-semibold mb-4">A Pioneering Movement</h3>
+        <p class="text-lg md:text-xl text-gray-100">
+          Join us in reshaping the future of preventive health, empowering your clients,
+          and supporting the Swiss longevity revolution.
+        </p>
+      </div>
+    </section>
+
+    <!-- Event Overview -->
+    <section class="py-20 bg-white text-ink">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+          <div>
+            <h3 class="text-4xl font-bold text-ink mb-6">
+              Discover the Future of Beauty
+            </h3>
+            <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+              Join us for an exclusive gathering of beauty industry leaders,
+              innovators, and visionaries as we explore the intersection of
+              Swiss precision and cutting-edge cosmetic science. This premium
+              event brings together the brightest minds to share insights, forge
+              partnerships, and shape the future of beauty.
+            </p>
+            <p class="text-lg text-gray-700 mb-8 leading-relaxed">
+              Experience live product demonstrations, network with industry
+              experts, and gain exclusive access to breakthrough innovations
+              that will define tomorrow's beauty landscape.
+            </p>
+            <div class="flex gap-4">
+              <button
+                class="bg-primary text-white hover:bg-black/90 px-8 py-3 !rounded-button font-semibold transition-all duration-300 whitespace-nowrap focus-ring"
+              >
+                View Agenda
+              </button>
+              <button
+                class="border-2 border-primary text-primary hover:bg-primary hover:text-white px-8 py-3 !rounded-button font-semibold transition-all duration-300 whitespace-nowrap focus-ring"
+              >
+                Learn More
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+              <div class="w-12 h-12 flex items-center justify-center bg-gray-100 rounded-lg mb-4">
+                <i class="ri-user-line text-2xl text-primary"></i>
+              </div>
+              <h4 class="text-xl font-semibold text-ink mb-2">
+                200+ Attendees
+              </h4>
+              <p class="text-gray-600">Industry leaders and innovators</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+              <div class="w-12 h-12 flex items-center justify-center bg-gray-100 rounded-lg mb-4">
+                <i class="ri-presentation-line text-2xl text-secondary"></i>
+              </div>
+              <h4 class="text-xl font-semibold text-ink mb-2">
+                12 Sessions
+              </h4>
+              <p class="text-gray-600">Expert presentations & demos</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+              <div class="w-12 h-12 flex items-center justify-center bg-gray-100 rounded-lg mb-4">
+                <i class="ri-award-line text-2xl text-primary"></i>
+              </div>
+              <h4 class="text-xl font-semibold text-ink mb-2">
+                Premium Experience
+              </h4>
+              <p class="text-gray-600">Luxury networking & dining</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+              <div class="w-12 h-12 flex items-center justify-center bg-gray-100 rounded-lg mb-4">
+                <i class="ri-global-line text-2xl text-secondary"></i>
+              </div>
+              <h4 class="text-xl font-semibold text-ink mb-2">
+                Global Network
+              </h4>
+              <p class="text-gray-600">Connect with worldwide experts</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Agenda Section -->
+    <section
+      class="py-20 bg-white parallax-bg"
+      style="background-image: url('assests/DSC08472.JPG');"
+    >
+      <div class="bg-white bg-opacity-95 py-20">
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="text-center mb-16">
+            <h3 class="text-4xl font-bold text-gray-900 mb-4">Event Agenda</h3>
+            <p class="text-xl text-gray-600">
+              A carefully curated program of innovation and inspiration
+            </p>
+          </div>
+
+          <div class="timeline-line relative pl-16">
+            <div
+              class="agenda-item bg-white rounded-xl shadow-lg p-8 mb-8 ml-8 relative"
+            >
+              <div
+                class="absolute -left-12 top-8 w-6 h-6 bg-primary rounded-full border-4 border-white shadow-lg"
+              ></div>
+              <div class="flex justify-between items-start mb-4">
+                <div>
+                  <h4 class="text-2xl font-semibold text-gray-900 mb-2">
+                    Welcome & Registration
+                  </h4>
+                  <p class="text-gray-600">
+                    Network with fellow attendees over premium Swiss breakfast
+                  </p>
+                </div>
+                <span class="text-primary font-semibold text-lg"
+                  >08:30 - 09:30</span
+                >
+              </div>
+            </div>
+
+            <div
+              class="agenda-item bg-white rounded-xl shadow-lg p-8 mb-8 ml-8 relative"
+            >
+              <div
+                class="absolute -left-12 top-8 w-6 h-6 bg-secondary rounded-full border-4 border-white shadow-lg"
+              ></div>
+              <div class="flex justify-between items-start mb-4">
+                <div>
+                  <h4 class="text-2xl font-semibold text-gray-900 mb-2">
+                    Keynote: The Future of Swiss Beauty
+                  </h4>
+                  <p class="text-gray-600">
+                    Dr. Sarah Mueller - CEO, ReNewMe Innovation Labs
+                  </p>
+                </div>
+                <span class="text-primary font-semibold text-lg"
+                  >09:30 - 10:15</span
+                >
+              </div>
+            </div>
+
+            <div
+              class="agenda-item bg-white rounded-xl shadow-lg p-8 mb-8 ml-8 relative"
+            >
+              <div
+                class="absolute -left-12 top-8 w-6 h-6 bg-primary rounded-full border-4 border-white shadow-lg"
+              ></div>
+              <div class="flex justify-between items-start mb-4">
+                <div>
+                  <h4 class="text-2xl font-semibold text-gray-900 mb-2">
+                    Panel: Sustainable Beauty Innovation
+                  </h4>
+                  <p class="text-gray-600">
+                    Industry leaders discuss eco-friendly formulations and
+                    packaging
+                  </p>
+                </div>
+                <span class="text-primary font-semibold text-lg"
+                  >10:30 - 11:30</span
+                >
+              </div>
+            </div>
+
+            <div
+              class="agenda-item bg-white rounded-xl shadow-lg p-8 mb-8 ml-8 relative"
+            >
+              <div
+                class="absolute -left-12 top-8 w-6 h-6 bg-secondary rounded-full border-4 border-white shadow-lg"
+              ></div>
+              <div class="flex justify-between items-start mb-4">
+                <div>
+                  <h4 class="text-2xl font-semibold text-gray-900 mb-2">
+                    Product Showcase & Demonstrations
+                  </h4>
+                  <p class="text-gray-600">
+                    Live demonstrations of breakthrough ReNewMe technologies
+                  </p>
+                </div>
+                <span class="text-primary font-semibold text-lg"
+                  >11:45 - 13:00</span
+                >
+              </div>
+            </div>
+
+            <div
+              class="agenda-item bg-white rounded-xl shadow-lg p-8 mb-8 ml-8 relative"
+            >
+              <div
+                class="absolute -left-12 top-8 w-6 h-6 bg-primary rounded-full border-4 border-white shadow-lg"
+              ></div>
+              <div class="flex justify-between items-start mb-4">
+                <div>
+                  <h4 class="text-2xl font-semibold text-gray-900 mb-2">
+                    Premium Networking Lunch
+                  </h4>
+                  <p class="text-gray-600">
+                    Gourmet Swiss cuisine with stunning Alpine views
+                  </p>
+                </div>
+                <span class="text-primary font-semibold text-lg"
+                  >13:00 - 14:30</span
+                >
+              </div>
+            </div>
+
+            <div
+              class="agenda-item bg-white rounded-xl shadow-lg p-8 ml-8 relative"
+            >
+              <div
+                class="absolute -left-12 top-8 w-6 h-6 bg-secondary rounded-full border-4 border-white shadow-lg"
+              ></div>
+              <div class="flex justify-between items-start mb-4">
+                <div>
+                  <h4 class="text-2xl font-semibold text-gray-900 mb-2">
+                    Closing Reception & Awards
+                  </h4>
+                  <p class="text-gray-600">
+                    Celebrate innovation with cocktails and recognition ceremony
+                  </p>
+                </div>
+                <span class="text-primary font-semibold text-lg"
+                  >14:30 - 17:00</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Speaker Showcase -->
+    <section class="py-20 bg-[#f4f4f4] text-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <h3 class="text-4xl font-bold text-gray-900 mb-4">
+            Featured Speakers
+          </h3>
+          <p class="text-xl text-gray-600">
+            Learn from industry visionaries and innovation leaders
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <div
+            class="speaker-card bg-white rounded-xl shadow-lg overflow-hidden"
+          >
+            <div
+              class="h-80 bg-gray-900 flex items-center justify-center"
+            >
+              <div
+                class="w-32 h-32 flex items-center justify-center bg-white bg-opacity-20 rounded-full"
+              >
+                <i class="ri-user-line text-6xl text-white"></i>
+              </div>
+            </div>
+            <div class="p-8">
+              <h4 class="text-2xl font-semibold text-gray-900 mb-2">
+                Dr. Sarah Mueller
+              </h4>
+              <p class="text-gray-700 font-medium mb-4">
+                CEO, ReNewMe Innovation Labs
+              </p>
+              <p class="text-gray-600 mb-6">
+                Leading expert in Swiss cosmetic innovation with 15+ years of
+                breakthrough research in sustainable beauty solutions.
+              </p>
+              <div class="flex gap-3">
+                <button
+                  class="bg-black hover:bg-gray-900 text-white px-6 py-2 !rounded-button font-medium transition-all duration-300 whitespace-nowrap"
+                >
+                  Learn More
+                </button>
+                <button
+                  class="border border-gray-300 hover:border-black text-gray-700 hover:text-black px-4 py-2 !rounded-button transition-all duration-300"
+                >
+                  <div class="w-5 h-5 flex items-center justify-center">
+                    <i class="ri-linkedin-line"></i>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="speaker-card bg-white rounded-xl shadow-lg overflow-hidden"
+          >
+            <div
+              class="h-80 bg-gray-900 flex items-center justify-center"
+            >
+              <div
+                class="w-32 h-32 flex items-center justify-center bg-white bg-opacity-20 rounded-full"
+              >
+                <i class="ri-user-line text-6xl text-white"></i>
+              </div>
+            </div>
+            <div class="p-8">
+              <h4 class="text-2xl font-semibold text-gray-900 mb-2">
+                Prof. Michael Weber
+              </h4>
+              <p class="text-gray-700 font-medium mb-4">
+                Director, Swiss Institute of Technology
+              </p>
+              <p class="text-gray-600 mb-6">
+                Renowned scientist specializing in nanotechnology applications
+                in cosmetics and sustainable packaging solutions.
+              </p>
+              <div class="flex gap-3">
+                <button
+                  class="bg-black hover:bg-gray-900 text-white px-6 py-2 !rounded-button font-medium transition-all duration-300 whitespace-nowrap"
+                >
+                  Learn More
+                </button>
+                <button
+                  class="border border-gray-300 hover:border-black text-gray-700 hover:text-black px-4 py-2 !rounded-button transition-all duration-300"
+                >
+                  <div class="w-5 h-5 flex items-center justify-center">
+                    <i class="ri-linkedin-line"></i>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="speaker-card bg-white rounded-xl shadow-lg overflow-hidden"
+          >
+            <div
+              class="h-80 bg-gray-900 flex items-center justify-center"
+            >
+              <div
+                class="w-32 h-32 flex items-center justify-center bg-white bg-opacity-20 rounded-full"
+              >
+                <i class="ri-user-line text-6xl text-white"></i>
+              </div>
+            </div>
+            <div class="p-8">
+              <h4 class="text-2xl font-semibold text-gray-900 mb-2">
+                Elena Rodriguez
+              </h4>
+              <p class="text-gray-700 font-medium mb-4">
+                Global Beauty Trend Analyst
+              </p>
+              <p class="text-gray-600 mb-6">
+                International consultant tracking emerging beauty trends and
+                consumer behavior patterns across European markets.
+              </p>
+              <div class="flex gap-3">
+                <button
+                  class="bg-black hover:bg-gray-900 text-white px-6 py-2 !rounded-button font-medium transition-all duration-300 whitespace-nowrap"
+                >
+                  Learn More
+                </button>
+                <button
+                  class="border border-gray-300 hover:border-black text-gray-700 hover:text-black px-4 py-2 !rounded-button transition-all duration-300"
+                >
+                  <div class="w-5 h-5 flex items-center justify-center">
+                    <i class="ri-linkedin-line"></i>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About ReNewMe -->
+    <section
+      class="py-20 bg-white parallax-bg"
+      style="background-image: url('assests/ReNewMe_013.jpg');"
+    >
+      <div class="bg-white bg-opacity-95 py-20">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="grid md:grid-cols-2 gap-16 items-center">
+            <div>
+              <h3 class="text-4xl font-bold text-gray-900 mb-6">
+                About ReNewMe
+              </h3>
+              <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+                ReNewMe represents the pinnacle of Swiss cosmetic innovation,
+                combining centuries-old traditions of precision and quality with
+                cutting-edge scientific research. Our commitment to excellence
+                has made us a trusted partner for beauty enthusiasts worldwide.
+              </p>
+              <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+                From our state-of-the-art laboratories nestled in the Swiss
+                Alps, we develop revolutionary beauty solutions that harness the
+                power of nature while embracing technological advancement. Every
+                product reflects our dedication to sustainability, efficacy, and
+                luxury.
+              </p>
+              <div class="grid grid-cols-2 gap-6 mb-8">
+                <div>
+                  <h4 class="text-2xl font-bold text-primary mb-2">25+</h4>
+                  <p class="text-gray-600">Years of Innovation</p>
+                </div>
+                <div>
+                  <h4 class="text-2xl font-bold text-primary mb-2">50+</h4>
+                  <p class="text-gray-600">Countries Worldwide</p>
+                </div>
+                <div>
+                  <h4 class="text-2xl font-bold text-primary mb-2">100%</h4>
+                  <p class="text-gray-600">Swiss Quality</p>
+                </div>
+                <div>
+                  <h4 class="text-2xl font-bold text-primary mb-2">1M+</h4>
+                  <p class="text-gray-600">Satisfied Customers</p>
+                </div>
+              </div>
+              <button
+                class="bg-primary hover:bg-opacity-90 text-white px-8 py-3 !rounded-button font-semibold transition-all duration-300 whitespace-nowrap"
+              >
+                Visit ReNewMe.ch
+              </button>
+            </div>
+            <div class="relative">
+              <div class="bg-white rounded-2xl shadow-2xl p-8">
+                <img src="assests/ReNewMe_034.jpg" alt="ReNewMe Products" class="w-full h-96 object-cover object-top rounded-xl" />
+                <div class="mt-6 text-center">
+                  <h5 class="text-xl font-semibold text-gray-900 mb-2">
+                    Swiss Excellence Collection
+                  </h5>
+                  <p class="text-gray-600">
+                    Discover our award-winning skincare innovations
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Registration Form (Marble background) -->
+    <section class="py-20 text-white parallax-bg" style="background-image: url('assests/bg.png');">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="text-center mb-12">
+          <h3 class="text-4xl font-bold text-white mb-2">
+            Access Exclusive Distributors Circle
+          </h3>
+          <p class="text-sm text-gray-300">Strictly limited spots available.</p>
+        </div>
+
+        <div class="bg-black/60 rounded-2xl border border-white/20 p-8 md:p-12">
+          <form class="space-y-6">
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-sm font-semibold text-gray-200 mb-2"
+                  >First Name *</label
+                >
+                <input
+                  type="text"
+                  class="form-input w-full px-4 py-3 border border-white/30 bg-transparent text-white placeholder:text-gray-400 !rounded-button focus:border-white focus:outline-none text-sm"
+                  placeholder="Enter your first name"
+                  required
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-gray-200 mb-2"
+                  >Last Name *</label
+                >
+                <input
+                  type="text"
+                  class="form-input w-full px-4 py-3 border border-white/30 bg-transparent text-white placeholder:text-gray-400 !rounded-button focus:border-white focus:outline-none text-sm"
+                  placeholder="Enter your last name"
+                  required
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-200 mb-2"
+                >Email Address *</label
+              >
+              <input
+                type="email"
+                class="form-input w-full px-4 py-3 border border-white/30 bg-transparent text-white placeholder:text-gray-400 !rounded-button focus:border-white focus:outline-none text-sm"
+                placeholder="Enter your email address"
+                required
+              />
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-sm font-semibold text-gray-200 mb-2"
+                  >Company</label
+                >
+                <input
+                  type="text"
+                  class="form-input w-full px-4 py-3 border border-white/30 bg-transparent text-white placeholder:text-gray-400 !rounded-button focus:border-white focus:outline-none text-sm"
+                  placeholder="Your company name"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-gray-200 mb-2"
+                  >Position</label
+                >
+                <input
+                  type="text"
+                  class="form-input w-full px-4 py-3 border border-white/30 bg-transparent text-white placeholder:text-gray-400 !rounded-button focus:border-white focus:outline-none text-sm"
+                  placeholder="Your job title"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-200 mb-2"
+                >Dietary Requirements</label
+              >
+              <div class="space-y-3">
+                <label class="flex items-center">
+                  <input type="checkbox" class="hidden dietary-checkbox" />
+                  <div
+                    class="w-5 h-5 border-2 border-white/50 rounded mr-3 flex items-center justify-center checkbox-custom"
+                  >
+                    <i
+                      class="ri-check-line text-white text-sm hidden check-icon"
+                    ></i>
+                  </div>
+                  <span class="text-sm text-gray-200">Vegetarian</span>
+                </label>
+                <label class="flex items-center">
+                  <input type="checkbox" class="hidden dietary-checkbox" />
+                  <div
+                    class="w-5 h-5 border-2 border-white/50 rounded mr-3 flex items-center justify-center checkbox-custom"
+                  >
+                    <i
+                      class="ri-check-line text-white text-sm hidden check-icon"
+                    ></i>
+                  </div>
+                  <span class="text-sm text-gray-200">Vegan</span>
+                </label>
+                <label class="flex items-center">
+                  <input type="checkbox" class="hidden dietary-checkbox" />
+                  <div
+                    class="w-5 h-5 border-2 border-white/50 rounded mr-3 flex items-center justify-center checkbox-custom"
+                  >
+                    <i
+                      class="ri-check-line text-white text-sm hidden check-icon"
+                    ></i>
+                  </div>
+                  <span class="text-sm text-gray-200">Gluten-free</span>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-200 mb-2"
+                >Special Requests</label
+              >
+              <textarea
+                class="form-input w-full px-4 py-3 border border-white/30 bg-transparent text-white placeholder:text-gray-400 !rounded-button focus:border-white focus:outline-none text-sm h-24 resize-none"
+                placeholder="Any special accommodations or requests..."
+              ></textarea>
+            </div>
+
+            <div class="flex items-start">
+              <input type="checkbox" class="hidden privacy-checkbox" required />
+              <div
+                class="w-5 h-5 border-2 border-white/50 rounded mr-3 flex items-center justify-center checkbox-custom mt-0.5"
+              >
+                <i
+                  class="ri-check-line text-white text-sm hidden check-icon"
+                ></i>
+              </div>
+              <label class="text-sm text-gray-300 leading-relaxed">
+                I agree to the
+                <a href="#" class="text-white underline-offset-4 hover:underline"
+                  >Privacy Policy</a
+                >
+                and consent to receive event updates and communications from
+                ReNewMe. *
+              </label>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full border-2 border-white text-white hover:bg-white hover:text-black py-4 !rounded-full text-lg font-semibold transition-all duration-300 whitespace-nowrap"
+            >
+              Register for the Summit
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-16">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid md:grid-cols-4 gap-8">
+          <div>
+            <img src="assests/renewme%20logo%20white.svg" alt="ReNewMe" class="h-8 mb-4" />
+            <p class="text-gray-400 mb-4">
+              Swiss excellence in beauty innovation since 1999
+            </p>
+            <div class="flex gap-4">
+              <div
+                class="w-10 h-10 flex items-center justify-center bg-gray-800 rounded-full hover:bg-primary transition-colors cursor-pointer"
+              >
+                <i class="ri-linkedin-line"></i>
+              </div>
+              <div
+                class="w-10 h-10 flex items-center justify-center bg-gray-800 rounded-full hover:bg-primary transition-colors cursor-pointer"
+              >
+                <i class="ri-instagram-line"></i>
+              </div>
+              <div
+                class="w-10 h-10 flex items-center justify-center bg-gray-800 rounded-full hover:bg-primary transition-colors cursor-pointer"
+              >
+                <i class="ri-facebook-line"></i>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h5 class="text-lg font-semibold mb-4">Event Info</h5>
+            <ul class="space-y-2 text-gray-400">
+              <li>
+                <a href="#" class="hover:text-white transition-colors"
+                  >Agenda</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors"
+                  >Speakers</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors"
+                  >Location</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors"
+                  >Registration</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h5 class="text-lg font-semibold mb-4">Company</h5>
+            <ul class="space-y-2 text-gray-400">
+              <li>
+                <a href="#" class="hover:text-white transition-colors"
+                  >About ReNewMe</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors"
+                  >Products</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors"
+                  >Innovation</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors"
+                  >Careers</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h5 class="text-lg font-semibold mb-4">Contact</h5>
+            <div class="space-y-3 text-gray-400">
+              <div class="flex items-center gap-3">
+                <div class="w-5 h-5 flex items-center justify-center">
+                  <i class="ri-mail-line"></i>
+                </div>
+                <span>summit@renewme.ch</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-5 h-5 flex items-center justify-center">
+                  <i class="ri-phone-line"></i>
+                </div>
+                <span>+41 44 123 4567</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-5 h-5 flex items-center justify-center mt-1">
+                  <i class="ri-map-pin-line"></i>
+                </div>
+                <span
+                  >Zurich Convention Center<br />Wallisellenstrasse 49<br />8050
+                  Zurich, Switzerland</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400"
+        >
+          <p>
+            &copy; 2025 ReNewMe.ch. All rights reserved. |
+            <a href="#" class="hover:text-white transition-colors"
+              >Privacy Policy</a
+            >
+            |
+            <a href="#" class="hover:text-white transition-colors"
+              >Terms of Service</a
+            >
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script id="scroll-animations">
+      document.addEventListener("DOMContentLoaded", function () {
+        const observerOptions = {
+          threshold: 0.1,
+          rootMargin: "0px 0px -50px 0px",
+        };
+
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        }, observerOptions);
+
+        document.querySelectorAll(".agenda-item").forEach((item) => {
+          observer.observe(item);
+        });
+      });
+    </script>
+
+    <script id="form-interactions">
+      document.addEventListener("DOMContentLoaded", function () {
+        document
+          .querySelectorAll(".dietary-checkbox, .privacy-checkbox")
+          .forEach((checkbox) => {
+            const customCheckbox = checkbox.nextElementSibling;
+            const checkIcon = customCheckbox.querySelector(".check-icon");
+
+            checkbox.addEventListener("change", function () {
+              if (this.checked) {
+                customCheckbox.classList.add("bg-white", "border-white");
+                customCheckbox.classList.remove("border-gray-300", "border-white/50");
+                checkIcon.classList.remove("hidden");
+              } else {
+                customCheckbox.classList.remove("bg-white", "border-white");
+                customCheckbox.classList.add("border-gray-300", "border-white/50");
+                checkIcon.classList.add("hidden");
+              }
+            });
+
+            customCheckbox.addEventListener("click", function () {
+              checkbox.click();
+            });
+          });
+      });
+    </script>
+
+    <script id="smooth-scroll">
+      document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute("href"));
+            if (target) {
+              target.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
